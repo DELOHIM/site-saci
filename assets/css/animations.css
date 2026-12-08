@@ -1,0 +1,33 @@
+/* SACI Congo - motion system: progressive enhancement and accessible transitions */
+:root{--motion-ease:cubic-bezier(.22,1,.36,1)}
+html{scroll-padding-top:90px}
+.nav{transition:box-shadow .3s ease,background-color .3s ease}
+.nav.is-scrolled{box-shadow:0 8px 28px rgba(7,25,20,.12)}
+.scroll-progress{position:fixed;inset:0 auto auto 0;width:100%;height:3px;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#0b6b48,#55bd88,#e5a35e);z-index:9999;pointer-events:none}
+/* The browser without JS still displays every element. */
+.motion-ready .reveal:not(.visible),.motion-ready .motion-enter:not(.visible){opacity:0;transform:translate3d(0,32px,0)}
+.motion-ready .reveal,.motion-ready .motion-enter{transition:opacity .85s var(--motion-ease),transform .85s var(--motion-ease);transition-delay:var(--motion-delay,0ms)}
+.motion-ready .reveal.visible,.motion-ready .motion-enter.visible{opacity:1;transform:translateZ(0)}
+.hero-premium .hero-media img{animation:saci-hero-zoom 15s ease-out both}
+.hero-premium .hero-content>*{animation:saci-hero-rise .8s var(--motion-ease) both}
+.hero-premium .hero-content>*:nth-child(2){animation-delay:.12s}.hero-premium .hero-content>*:nth-child(3){animation-delay:.24s}.hero-premium .hero-content>*:nth-child(4){animation-delay:.36s}.hero-premium .hero-content>*:nth-child(5){animation-delay:.48s}
+@keyframes saci-hero-zoom{from{transform:scale(1.075)}to{transform:scale(1)}}
+@keyframes saci-hero-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.project-card,.article-card,.field-story,.partner-box,.support-option,.funding-card,.gallery-item,.mini-news,.doc-item{transition:transform .4s var(--motion-ease),box-shadow .4s ease,border-color .3s ease,opacity .3s ease}
+@media(hover:hover){.project-card:hover,.article-card:hover,.field-story:hover,.funding-card:hover,.support-option:hover{transform:translateY(-7px);box-shadow:0 22px 48px rgba(18,45,34,.14)}.partner-box:hover,.mini-news:hover,.doc-item:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(18,45,34,.09)}.gallery-item:hover{transform:translateY(-5px);box-shadow:0 14px 32px rgba(18,45,34,.17)}.project-card:hover img,.article-card:hover img,.field-story:hover img,.gallery-item:hover img{transform:scale(1.045)}}
+.project-card img,.article-card img,.field-story img,.gallery-item img{transition:transform .65s var(--motion-ease)}
+.btn,.gallery-filter,.menu-btn{transition:transform .25s ease,box-shadow .25s ease,background-color .25s ease,border-color .25s ease}
+@media(hover:hover){.btn:hover{transform:translateY(-2px);box-shadow:0 9px 24px rgba(11,107,72,.2)}.gallery-filter:hover{transform:translateY(-2px)}}
+.btn:active,.gallery-filter:active{transform:scale(.98)}
+.nav-links a:not(.btn){transition:color .2s ease}
+.nav-links>a:not(.btn){position:relative}
+.nav-links>a:not(.btn)::after{content:"";position:absolute;bottom:-4px;left:0;width:100%;height:2px;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--motion-ease)}
+.nav-links>a:not(.btn):hover::after,.nav-links>a:not(.btn):focus-visible::after{transform:scaleX(1)}
+.gallery-item[hidden]{display:none!important}
+.lightbox.open{animation:saci-fade .25s ease both}
+.lightbox.open img{animation:saci-lightbox .35s var(--motion-ease) both}
+@keyframes saci-fade{from{opacity:0}to{opacity:1}}
+@keyframes saci-lightbox{from{opacity:.4;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+:focus-visible{outline:3px solid #e5a35e;outline-offset:4px}
+@media(max-width:900px){.nav-links.open{animation:saci-menu .25s var(--motion-ease) both}@keyframes saci-menu{from{opacity:0;transform:translateY(-9px)}to{opacity:1;transform:translateY(0)}}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.motion-ready .reveal,.motion-ready .motion-enter{opacity:1!important;transform:none!important;transition:none!important}.hero-premium .hero-media img,.hero-premium .hero-content>*,.lightbox.open,.lightbox.open img,.nav-links.open{animation:none!important}.project-card,.article-card,.field-story,.partner-box,.support-option,.funding-card,.gallery-item,.mini-news,.doc-item,.btn,.gallery-filter,.menu-btn,.project-card img,.article-card img,.field-story img,.gallery-item img{transition:none!important;transform:none!important}}
