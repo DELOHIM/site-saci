@@ -19,7 +19,7 @@ document.querySelectorAll('.map-dot').forEach(dot=>dot.addEventListener('click',
   const path=window.location.pathname;
   const isEn=path.includes('/en/');
   const file=(path.split('/').pop()||'index.html');
-  const mapFrToEn={'index.html':'index.html','a-propos.html':'about.html','programmes.html':'programmes.html','projets.html':'projects.html','actualites.html':'news.html','galerie.html':'gallery.html','partenaires.html':'partners.html','transparence.html':'transparency.html','contact.html':'contact.html','soutenir.html':'support.html'};
+  const mapFrToEn={'index.html':'index.html','a-propos.html':'about.html','programmes.html':'programmes.html','projets.html':'projects.html','actualites.html':'news.html','galerie.html':'gallery.html','partenaires.html':'partners.html','transparence.html':'transparency.html','contact.html':'contact.html','soutenir.html':'support.html','domaines.html':'areas.html','financement.html':'funding.html'};
   const mapEnToFr=Object.fromEntries(Object.entries(mapFrToEn).map(([k,v])=>[v,k]));
   const sw=document.querySelector('.lang-switch');
   if(!sw)return;

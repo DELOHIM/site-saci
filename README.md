@@ -15,3 +15,12 @@ Cloudflare Workers (`hidden-wildflower-a117.stanis-14b.workers.dev`).
 ## Voir le site en local
 
 Ouvrir `index.html` dans un navigateur.
+
+## Contenus repris de l'ancien site (sacicongo.org)
+
+- `domaines.html` / `en/areas.html` : les six domaines d'intervention, programmes et cibles
+- `assets/images/equipe/` : photos de l'équipe (page À propos)
+- `assets/images/partenaires/` : logos des partenaires
+- `assets/images/domaines/` : illustrations des domaines d'intervention
+- `assets/images/archives/` : photos de terrain 2022-2026 (galerie)
+- `documents/archives/` : rapports d'activités et financiers 2012-2016 (PDF)
